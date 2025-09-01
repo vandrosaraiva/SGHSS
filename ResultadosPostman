@@ -1,0 +1,506 @@
+{
+	"id": "70721d6c-a3cc-4e92-819f-4dabeb19be86",
+	"name": "SGHSS CRUD Simples",
+	"timestamp": "2025-09-01T02:24:15.713Z",
+	"collection_id": "44462061-e361af3f-2d0a-4123-82e1-bdc4307bcbf8",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 0,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-09-01T02:24:12.999Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "9031cdba-4466-4675-a92f-2a4bc5ff2ad5",
+			"name": "1. Login Admin",
+			"url": "http://localhost:5000/api/auth/login",
+			"time": 257,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				257
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e7d0ea01-a4bd-4a80-a120-2749842051b2",
+			"name": "2. Criar Paciente 1",
+			"url": "http://localhost:5000/api/patients",
+			"time": 19,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				19
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "554dd9fd-0026-4f11-828b-a60dbe98b6cd",
+			"name": "3. Criar Paciente 2",
+			"url": "http://localhost:5000/api/patients",
+			"time": 13,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "f5f8d3f1-3010-43a6-a0db-690d2a3b20d6",
+			"name": "4. Criar Profissional 1",
+			"url": "http://localhost:5000/api/professionals",
+			"time": 18,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				18
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "571fd4eb-b923-4aa1-8243-f3af0d0b7b85",
+			"name": "5. Criar Profissional 2",
+			"url": "http://localhost:5000/api/professionals",
+			"time": 15,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				15
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "149120ae-9859-4be9-928b-c826cac9351e",
+			"name": "6. Criar Consulta 1",
+			"url": "http://localhost:5000/api/appointments",
+			"time": 17,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				17
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "306d8e7d-9b83-4140-a67c-73bed369ec12",
+			"name": "7. Criar Consulta 2",
+			"url": "http://localhost:5000/api/appointments",
+			"time": 26,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				26
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "b8b5701b-cf1d-4981-b805-dade961c690a",
+			"name": "8. Listar Pacientes",
+			"url": "http://localhost:5000/api/patients?page=1&per_page=10",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				8
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "0d542c92-53b2-4dfd-87ab-07b92b350a0d",
+			"name": "9. Buscar Paciente 1",
+			"url": "http://localhost:5000/api/patients/fe93f17e-c4c9-470b-856b-59b3adfce346",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				5
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c4e3c2db-38f2-42a3-bcc3-5651b0fc09a4",
+			"name": "10. Atualizar Paciente 1",
+			"url": "http://localhost:5000/api/patients/fe93f17e-c4c9-470b-856b-59b3adfce346",
+			"time": 15,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				15
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "eea1f681-11f1-4120-a785-a4018b5d9f49",
+			"name": "11. Listar Profissionais",
+			"url": "http://localhost:5000/api/professionals?page=1&per_page=10",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				7
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "b15bd9ba-9c4c-4de6-915f-a95b8da3f269",
+			"name": "12. Buscar Profissional 1",
+			"url": "http://localhost:5000/api/professionals/83ff369e-7bf1-4b3b-a7ac-4b13f6879636",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				6
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "9db50ab8-6932-40a9-9042-cb983b1b525f",
+			"name": "13. Atualizar Profissional 1",
+			"url": "http://localhost:5000/api/professionals/83ff369e-7bf1-4b3b-a7ac-4b13f6879636",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				17
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "dfbbb1aa-7870-4697-a822-7effd2dda202",
+			"name": "14. Listar Consultas",
+			"url": "http://localhost:5000/api/appointments?page=1&per_page=10",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				11
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e9b93484-ee85-4a12-9c5b-920a5223a2ef",
+			"name": "15. Buscar Consulta 1",
+			"url": "http://localhost:5000/api/appointments/e86a603d-f5e5-4e7e-b511-3dbad7a69507",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				7
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "a4bd0345-71e4-4f50-a119-6a4a61dc7371",
+			"name": "16. Atualizar Consulta 1",
+			"url": "http://localhost:5000/api/appointments/e86a603d-f5e5-4e7e-b511-3dbad7a69507",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "ea42d132-ade6-4b75-adbf-629bd97cd743",
+			"name": "17. Deletar Consulta 2",
+			"url": "http://localhost:5000/api/appointments/a1b5c05d-9307-4996-82f7-568c6ad63668",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "535d86f9-8cba-467c-86a3-d2980e161076",
+			"name": "18. Deletar Profissional 2",
+			"url": "http://localhost:5000/api/professionals/e4a423f9-da45-4682-9396-7e0d0c2bf67e",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				19
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "1195909b-7aba-4a8a-bcba-dac33fc57ec6",
+			"name": "19. Deletar Paciente 2",
+			"url": "http://localhost:5000/api/patients/72b749ec-ad40-42e3-a0eb-33c322b6e4cf",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				19
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "d6e85801-2c18-44bb-9416-f26331b4a4ce",
+			"name": "20. Limpeza Final",
+			"url": "http://localhost:5000/api/appointments/e86a603d-f5e5-4e7e-b511-3dbad7a69507",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				12
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e9026324-4ab5-4ca2-b760-ed8fb57fac84",
+			"name": "21. Deletar Profissional 1",
+			"url": "http://localhost:5000/api/professionals/83ff369e-7bf1-4b3b-a7ac-4b13f6879636",
+			"time": 18,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				18
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "c3866d67-5189-4718-af4e-543423967af5",
+			"name": "22. Deletar Paciente 1",
+			"url": "http://localhost:5000/api/patients/fe93f17e-c4c9-470b-856b-59b3adfce346",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				20
+			],
+			"allTests": [
+				{}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 555,
+	"collection": {
+		"requests": [
+			{
+				"id": "9031cdba-4466-4675-a92f-2a4bc5ff2ad5",
+				"method": "POST"
+			},
+			{
+				"id": "e7d0ea01-a4bd-4a80-a120-2749842051b2",
+				"method": "POST"
+			},
+			{
+				"id": "554dd9fd-0026-4f11-828b-a60dbe98b6cd",
+				"method": "POST"
+			},
+			{
+				"id": "f5f8d3f1-3010-43a6-a0db-690d2a3b20d6",
+				"method": "POST"
+			},
+			{
+				"id": "571fd4eb-b923-4aa1-8243-f3af0d0b7b85",
+				"method": "POST"
+			},
+			{
+				"id": "149120ae-9859-4be9-928b-c826cac9351e",
+				"method": "POST"
+			},
+			{
+				"id": "306d8e7d-9b83-4140-a67c-73bed369ec12",
+				"method": "POST"
+			},
+			{
+				"id": "b8b5701b-cf1d-4981-b805-dade961c690a",
+				"method": "GET"
+			},
+			{
+				"id": "0d542c92-53b2-4dfd-87ab-07b92b350a0d",
+				"method": "GET"
+			},
+			{
+				"id": "c4e3c2db-38f2-42a3-bcc3-5651b0fc09a4",
+				"method": "PUT"
+			},
+			{
+				"id": "eea1f681-11f1-4120-a785-a4018b5d9f49",
+				"method": "GET"
+			},
+			{
+				"id": "b15bd9ba-9c4c-4de6-915f-a95b8da3f269",
+				"method": "GET"
+			},
+			{
+				"id": "9db50ab8-6932-40a9-9042-cb983b1b525f",
+				"method": "PUT"
+			},
+			{
+				"id": "dfbbb1aa-7870-4697-a822-7effd2dda202",
+				"method": "GET"
+			},
+			{
+				"id": "e9b93484-ee85-4a12-9c5b-920a5223a2ef",
+				"method": "GET"
+			},
+			{
+				"id": "a4bd0345-71e4-4f50-a119-6a4a61dc7371",
+				"method": "PUT"
+			},
+			{
+				"id": "ea42d132-ade6-4b75-adbf-629bd97cd743",
+				"method": "DELETE"
+			},
+			{
+				"id": "535d86f9-8cba-467c-86a3-d2980e161076",
+				"method": "DELETE"
+			},
+			{
+				"id": "1195909b-7aba-4a8a-bcba-dac33fc57ec6",
+				"method": "DELETE"
+			},
+			{
+				"id": "d6e85801-2c18-44bb-9416-f26331b4a4ce",
+				"method": "DELETE"
+			},
+			{
+				"id": "e9026324-4ab5-4ca2-b760-ed8fb57fac84",
+				"method": "DELETE"
+			},
+			{
+				"id": "c3866d67-5189-4718-af4e-543423967af5",
+				"method": "DELETE"
+			}
+		]
+	}
+}

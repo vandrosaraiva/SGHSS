@@ -1,0 +1,834 @@
+{
+	"info": {
+		"_postman_id": "e361af3f-2d0a-4123-82e1-bdc4307bcbf8",
+		"name": "SGHSS VidaPlus - Projeto Multidisciplinar: Back-End",
+		"description": "Nome: Evandro Saraiva Ferreira | 4410387\n\n### ✅ Status Final:\n\n- ✅ Funcional - Todas as operações CRUD funcionando\n    \n- ✅ Testado - Collection Postman com automação\n    \n- ✅ Documentado - Guias claros e objetivos\n    \n- ✅ Simplificado - Código limpo e organizado\n    \n- ✅ Pronto para uso - Projeto completo e funcional",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44462061",
+		"_collection_link": "https://warped-capsule-8847242.postman.co/workspace/VidaPlus~ea6217cb-9b56-4da2-a29a-f15ad2db1680/collection/44462061-e361af3f-2d0a-4123-82e1-bdc4307bcbf8?action=share&source=collection_link&creator=44462061"
+	},
+	"item": [
+		{
+			"name": "1. Login Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('access_token', response.access_token);",
+							"    console.log('Token salvo:', response.access_token);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/auth/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Criar Paciente 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('patient_id_1', response.patient_id);",
+							"    console.log('Paciente 1 criado:', response.patient_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"full_name\": \"João Silva\",\n  \"cpf\": \"123.456.789-01\",\n  \"date_of_birth\": \"1990-05-15\",\n  \"gender\": \"Masculino\",\n  \"phone\": \"(11) 99999-1111\",\n  \"address\": \"Rua A, 123 - São Paulo/SP\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/patients",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Criar Paciente 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('patient_id_2', response.patient_id);",
+							"    console.log('Paciente 2 criado:', response.patient_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"full_name\": \"Maria Santos\",\n  \"cpf\": \"987.654.321-00\",\n  \"date_of_birth\": \"1985-08-20\",\n  \"gender\": \"Feminino\",\n  \"phone\": \"(11) 88888-2222\",\n  \"address\": \"Rua B, 456 - São Paulo/SP\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/patients",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. Criar Profissional 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('professional_id_1', response.professional_id);",
+							"    console.log('Profissional 1 criado:', response.professional_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"full_name\": \"Dr. Carlos Oliveira\",\n  \"crm_coren\": \"CRM12345\",\n  \"specialty\": \"Cardiologia\",\n  \"phone\": \"(11) 77777-3333\",\n  \"email\": \"carlos.oliveira@sghss.com\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/professionals",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. Criar Profissional 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    const professional_id = response.professional_id;",
+							"    pm.environment.set('professional_id_2', professional_id);",
+							"    console.log('Profissional 2 criado:', professional_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"full_name\": \"Dra. Ana Costa\",\n  \"crm_coren\": \"CRM67890\",\n  \"specialty\": \"Dermatologia\",\n  \"phone\": \"(11) 66666-4444\",\n  \"email\": \"ana.costa@sghss.com\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/professionals",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. Criar Consulta 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('appointment_id_1', response.appointment_id);",
+							"    console.log('Consulta 1 criada:', response.appointment_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"patient_id\": \"{{patient_id_1}}\",\n  \"professional_id\": \"{{professional_id_1}}\",\n  \"appointment_type\": \"consulta\",\n  \"appointment_date\": \"2024-12-15 14:00\",\n  \"notes\": \"Consulta de rotina\",\n  \"status\": \"agendada\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7. Criar Consulta 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    const response = pm.response.json();",
+							"    pm.environment.set('appointment_id_2', response.appointment_id);",
+							"    console.log('Consulta 2 criada:', response.appointment_id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"patient_id\": \"{{patient_id_2}}\",\n  \"professional_id\": \"{{professional_id_2}}\",\n  \"appointment_type\": \"exame\",\n  \"appointment_date\": \"2024-12-16 10:00\",\n  \"notes\": \"Exame dermatológico\",\n  \"status\": \"agendada\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "8. Listar Pacientes",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/patients?page=1&per_page=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "9. Buscar Paciente 1",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/patients/{{patient_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients",
+						"{{patient_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10. Atualizar Paciente 1",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"full_name\": \"João Silva Santos\",\n  \"phone\": \"(11) 99999-9999\",\n  \"address\": \"Rua A, 123 - Apto 45 - São Paulo/SP\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/patients/{{patient_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients",
+						"{{patient_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "11. Listar Profissionais",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/professionals?page=1&per_page=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "12. Buscar Profissional 1",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/professionals/{{professional_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals",
+						"{{professional_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "13. Atualizar Profissional 1",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"specialty\": \"Cardiologia Intervencionista\",\n  \"phone\": \"(11) 77777-7777\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/professionals/{{professional_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals",
+						"{{professional_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "14. Listar Consultas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments?page=1&per_page=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15. Buscar Consulta 1",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments/{{appointment_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"{{appointment_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "16. Atualizar Consulta 1",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"confirmada\",\n  \"notes\": \"Consulta confirmada - paciente deve trazer exames\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments/{{appointment_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"{{appointment_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "17. Deletar Consulta 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('appointment_id_2');",
+							"    console.log('Consulta 2 deletada');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments/{{appointment_id_2}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"{{appointment_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18. Deletar Profissional 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('professional_id_2');",
+							"    console.log('Profissional 2 deletado');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/professionals/{{professional_id_2}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals",
+						"{{professional_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "19. Deletar Paciente 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('patient_id_2');",
+							"    console.log('Paciente 2 deletado');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/patients/{{patient_id_2}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients",
+						"{{patient_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "20. Limpeza Final",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('appointment_id_1');",
+							"    console.log('Consulta 1 deletada');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments/{{appointment_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"{{appointment_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "21. Deletar Profissional 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('professional_id_1');",
+							"    console.log('Profissional 1 deletado');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/professionals/{{professional_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"professionals",
+						"{{professional_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "22. Deletar Paciente 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    pm.environment.unset('patient_id_1');",
+							"    console.log('Paciente 1 deletado');",
+							"    console.log('🎉 Teste CRUD completo finalizado!');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/patients/{{patient_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients",
+						"{{patient_id_1}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000"
+		}
+	]
+}

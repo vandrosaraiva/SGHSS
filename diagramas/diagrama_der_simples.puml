@@ -1,0 +1,56 @@
+@startuml SGHSS_DER_Simples
+!theme plain
+skinparam linetype ortho
+
+title SGHSS - Modelo de Dados Simplificado
+
+' Entidades principais
+entity "users" as users {
+    * id
+    username
+    email
+    role
+    is_active
+}
+
+entity "patients" as patients {
+    * id
+    * user_id
+    full_name
+    cpf
+    phone
+    address
+}
+
+entity "professionals" as professionals {
+    * id
+    * user_id
+    full_name
+    specialty
+    department
+}
+
+entity "appointments" as appointments {
+    * id
+    * patient_id
+    * professional_id
+    appointment_date
+    status
+}
+
+entity "medical_records" as medical_records {
+    * id
+    * patient_id
+    * professional_id
+    diagnosis
+    treatment
+}
+
+' Relacionamentos principais
+users ||--o{ patients : "tem"
+users ||--o{ professionals : "tem"
+patients ||--o{ appointments : "agenda"
+professionals ||--o{ appointments : "atende"
+appointments ||--o{ medical_records : "gera"
+
+@enduml 

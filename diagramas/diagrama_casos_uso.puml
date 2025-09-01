@@ -1,0 +1,227 @@
+@startuml SGHSS_Casos_Uso
+!theme plain
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+    FontColor Black
+}
+
+title Sistema de Gestão Hospitalar e Saúde (SGHSS) - Diagrama de Casos de Uso
+
+' Definição dos atores
+actor "Administrador" as Admin
+actor "Médico" as Doctor
+actor "Enfermeiro" as Nurse
+actor "Paciente" as Patient
+actor "Sistema" as System
+
+' Agrupamento de casos de uso por módulo
+package "Autenticação e Segurança" {
+    usecase "UC01: Fazer Login" as UC01
+    usecase "UC02: Fazer Logout" as UC02
+    usecase "UC03: Alterar Senha" as UC03
+    usecase "UC04: Recuperar Senha" as UC04
+    usecase "UC05: Gerenciar Perfis de Usuário" as UC05
+}
+
+package "Gestão de Usuários" {
+    usecase "UC06: Cadastrar Usuário" as UC06
+    usecase "UC07: Editar Usuário" as UC07
+    usecase "UC08: Excluir Usuário" as UC08
+    usecase "UC09: Consultar Usuários" as UC09
+    usecase "UC10: Ativar/Desativar Usuário" as UC10
+}
+
+package "Gestão de Pacientes" {
+    usecase "UC11: Cadastrar Paciente" as UC11
+    usecase "UC12: Editar Dados do Paciente" as UC12
+    usecase "UC13: Excluir Paciente" as UC13
+    usecase "UC14: Consultar Pacientes" as UC14
+    usecase "UC15: Visualizar Histórico Médico" as UC15
+    usecase "UC16: Gerenciar Prontuário" as UC16
+}
+
+package "Gestão de Profissionais" {
+    usecase "UC17: Cadastrar Profissional" as UC17
+    usecase "UC18: Editar Dados do Profissional" as UC18
+    usecase "UC19: Excluir Profissional" as UC19
+    usecase "UC20: Consultar Profissionais" as UC20
+    usecase "UC21: Gerenciar Especialidades" as UC21
+}
+
+package "Gestão de Consultas" {
+    usecase "UC22: Agendar Consulta" as UC22
+    usecase "UC23: Confirmar Consulta" as UC23
+    usecase "UC24: Cancelar Consulta" as UC24
+    usecase "UC25: Reagendar Consulta" as UC25
+    usecase "UC26: Consultar Agenda" as UC26
+    usecase "UC27: Gerenciar Status da Consulta" as UC27
+}
+
+package "Telemedicina" {
+    usecase "UC28: Agendar Sessão de Telemedicina" as UC28
+    usecase "UC29: Iniciar Sessão" as UC29
+    usecase "UC30: Finalizar Sessão" as UC30
+    usecase "UC31: Gerenciar URL da Sessão" as UC31
+}
+
+package "Gestão de Unidades Hospitalares" {
+    usecase "UC32: Cadastrar Unidade" as UC32
+    usecase "UC33: Editar Unidade" as UC33
+    usecase "UC34: Excluir Unidade" as UC34
+    usecase "UC35: Consultar Unidades" as UC35
+    usecase "UC36: Gerenciar Leitos" as UC36
+}
+
+package "Sistema de Notificações" {
+    usecase "UC37: Enviar Notificação" as UC37
+    usecase "UC38: Marcar como Lida" as UC38
+    usecase "UC39: Consultar Notificações" as UC39
+}
+
+package "Auditoria e Relatórios" {
+    usecase "UC40: Gerar Relatório de Consultas" as UC40
+    usecase "UC41: Gerar Relatório de Pacientes" as UC41
+    usecase "UC42: Gerar Relatório de Profissionais" as UC42
+    usecase "UC43: Consultar Logs de Auditoria" as UC43
+    usecase "UC44: Exportar Dados" as UC44
+}
+
+' Relacionamentos dos atores com os casos de uso
+' Administrador
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC05
+Admin --> UC06
+Admin --> UC07
+Admin --> UC08
+Admin --> UC09
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+Admin --> UC21
+Admin --> UC22
+Admin --> UC23
+Admin --> UC24
+Admin --> UC25
+Admin --> UC26
+Admin --> UC27
+Admin --> UC28
+Admin --> UC29
+Admin --> UC30
+Admin --> UC31
+Admin --> UC32
+Admin --> UC33
+Admin --> UC34
+Admin --> UC35
+Admin --> UC36
+Admin --> UC37
+Admin --> UC38
+Admin --> UC39
+Admin --> UC40
+Admin --> UC41
+Admin --> UC42
+Admin --> UC43
+Admin --> UC44
+
+' Médico
+Doctor --> UC01
+Doctor --> UC02
+Doctor --> UC03
+Doctor --> UC11
+Doctor --> UC12
+Doctor --> UC14
+Doctor --> UC15
+Doctor --> UC16
+Doctor --> UC20
+Doctor --> UC22
+Doctor --> UC23
+Doctor --> UC24
+Doctor --> UC25
+Doctor --> UC26
+Doctor --> UC27
+Doctor --> UC28
+Doctor --> UC29
+Doctor --> UC30
+Doctor --> UC31
+Doctor --> UC37
+Doctor --> UC38
+Doctor --> UC39
+Doctor --> UC40
+Doctor --> UC41
+Doctor --> UC42
+
+' Enfermeiro
+Nurse --> UC01
+Nurse --> UC02
+Nurse --> UC03
+Nurse --> UC11
+Nurse --> UC12
+Nurse --> UC14
+Nurse --> UC15
+Nurse --> UC16
+Nurse --> UC20
+Nurse --> UC22
+Nurse --> UC23
+Nurse --> UC24
+Nurse --> UC25
+Nurse --> UC26
+Nurse --> UC27
+Nurse --> UC37
+Nurse --> UC38
+Nurse --> UC39
+
+' Paciente
+Patient --> UC01
+Patient --> UC02
+Patient --> UC03
+Patient --> UC04
+Patient --> UC14
+Patient --> UC15
+Patient --> UC26
+Patient --> UC28
+Patient --> UC29
+Patient --> UC30
+Patient --> UC38
+Patient --> UC39
+
+' Sistema
+System --> UC37
+System --> UC43
+
+' Relacionamentos entre casos de uso
+UC01 ..> UC02 : <<include>>
+UC06 ..> UC05 : <<include>>
+UC07 ..> UC05 : <<include>>
+UC08 ..> UC05 : <<include>>
+UC11 ..> UC06 : <<include>>
+UC12 ..> UC06 : <<include>>
+UC13 ..> UC06 : <<include>>
+UC17 ..> UC06 : <<include>>
+UC18 ..> UC06 : <<include>>
+UC19 ..> UC06 : <<include>>
+UC22 ..> UC11 : <<include>>
+UC22 ..> UC17 : <<include>>
+UC22 ..> UC26 : <<include>>
+UC23 ..> UC22 : <<extend>>
+UC24 ..> UC22 : <<extend>>
+UC25 ..> UC22 : <<extend>>
+UC28 ..> UC22 : <<extend>>
+UC29 ..> UC28 : <<include>>
+UC30 ..> UC28 : <<include>>
+UC32 ..> UC36 : <<include>>
+UC40 ..> UC26 : <<include>>
+UC41 ..> UC14 : <<include>>
+UC42 ..> UC20 : <<include>>
+
+@enduml 

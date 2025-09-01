@@ -1,0 +1,302 @@
+@startuml SGHSS_Classes
+!theme plain
+skinparam class {
+    BackgroundColor LightCyan
+    BorderColor DarkBlue
+    FontColor Black
+    FontSize 10
+}
+skinparam relationship {
+    FontColor DarkBlue
+    FontSize 9
+}
+
+title Sistema de Gestão Hospitalar e Saúde (SGHSS) - Diagrama de Classes
+
+' Classe base para auditoria
+abstract class BaseModel {
+    + id: String
+    + created_at: DateTime
+    + updated_at: DateTime
+    + __repr__(): String
+}
+
+' Classe User
+class User {
+    + username: String
+    + email: String
+    + password_hash: String
+    + role: String
+    + is_active: Boolean
+    --
+    + create(): User
+    + update(): User
+    + delete(): Boolean
+    + check_password(password: String): Boolean
+    + change_password(new_password: String): Boolean
+}
+
+' Classe Patient
+class Patient {
+    + user_id: String
+    + cpf: String
+    + full_name: String
+    + date_of_birth: Date
+    + gender: String
+    + phone: String
+    + address: String
+    + emergency_contact: String
+    + emergency_phone: String
+    + blood_type: String
+    + allergies: String
+    + chronic_conditions: String
+    + insurance_provider: String
+    + insurance_number: String
+    --
+    + create(): Patient
+    + update(): Patient
+    + delete(): Boolean
+    + get_medical_history(): List<MedicalRecord>
+    + get_appointments(): List<Appointment>
+    + get_telemedicine_sessions(): List<TelemedicineSession>
+}
+
+' Classe Professional
+class Professional {
+    + user_id: String
+    + cpf: String
+    + full_name: String
+    + crm_coren: String
+    + specialty: String
+    + phone: String
+    + email: String
+    + address: String
+    + department: String
+    + hire_date: Date
+    + is_active: Boolean
+    --
+    + create(): Professional
+    + update(): Professional
+    + delete(): Boolean
+    + get_appointments(): List<Appointment>
+    + get_medical_records(): List<MedicalRecord>
+    + get_telemedicine_sessions(): List<TelemedicineSession>
+    + get_schedule(date: Date): List<Appointment>
+}
+
+' Classe Appointment
+class Appointment {
+    + patient_id: String
+    + professional_id: String
+    + appointment_type: String
+    + appointment_date: DateTime
+    + duration: Integer
+    + status: String
+    + notes: String
+    --
+    + create(): Appointment
+    + update(): Appointment
+    + delete(): Boolean
+    + confirm(): Boolean
+    + cancel(): Boolean
+    + reschedule(new_date: DateTime): Boolean
+    + is_available(): Boolean
+    + get_duration_minutes(): Integer
+}
+
+' Classe MedicalRecord
+class MedicalRecord {
+    + patient_id: String
+    + professional_id: String
+    + appointment_id: String
+    + record_type: String
+    + symptoms: String
+    + diagnosis: String
+    + treatment: String
+    + prescription: String
+    + notes: String
+    --
+    + create(): MedicalRecord
+    + update(): MedicalRecord
+    + get_patient_history(): List<MedicalRecord>
+    + add_prescription(prescription: String): Boolean
+    + update_diagnosis(diagnosis: String): Boolean
+}
+
+' Classe TelemedicineSession
+class TelemedicineSession {
+    + patient_id: String
+    + professional_id: String
+    + appointment_id: String
+    + session_date: DateTime
+    + session_url: String
+    + status: String
+    + notes: String
+    --
+    + create(): TelemedicineSession
+    + update(): TelemedicineSession
+    + start_session(): Boolean
+    + end_session(): Boolean
+    + generate_session_url(): String
+    + is_active(): Boolean
+}
+
+' Classe HospitalUnit
+class HospitalUnit {
+    + name: String
+    + unit_type: String
+    + address: String
+    + phone: String
+    + email: String
+    + is_active: Boolean
+    --
+    + create(): HospitalUnit
+    + update(): HospitalUnit
+    + delete(): Boolean
+    + get_beds(): List<Bed>
+    + get_available_beds(): List<Bed>
+    + get_professionals(): List<Professional>
+}
+
+' Classe Bed
+class Bed {
+    + unit_id: String
+    + bed_number: String
+    + room_number: String
+    + bed_type: String
+    + status: String
+    + is_active: Boolean
+    --
+    + create(): Bed
+    + update(): Bed
+    + delete(): Boolean
+    + occupy(): Boolean
+    + release(): Boolean
+    + is_available(): Boolean
+    + get_unit(): HospitalUnit
+}
+
+' Classe AuditLog
+class AuditLog {
+    + user_id: String
+    + action: String
+    + table_name: String
+    + record_id: String
+    + old_values: String
+    + new_values: String
+    + ip_address: String
+    + user_agent: String
+    --
+    + log_action(): Boolean
+    + get_user_actions(user_id: String): List<AuditLog>
+    + get_table_audit(table_name: String): List<AuditLog>
+    + export_audit_log(start_date: Date, end_date: Date): String
+}
+
+' Classe Notification
+class Notification {
+    + user_id: String
+    + title: String
+    + message: String
+    + notification_type: String
+    + is_read: Boolean
+    --
+    + create(): Notification
+    + mark_as_read(): Boolean
+    + send_notification(): Boolean
+    + get_user_notifications(user_id: String): List<Notification>
+    + get_unread_count(user_id: String): Integer
+}
+
+' Relacionamentos
+User ||--o{ Patient : "has"
+User ||--o{ Professional : "has"
+User ||--o{ AuditLog : "generates"
+User ||--o{ Notification : "receives"
+
+Patient ||--o{ Appointment : "schedules"
+Patient ||--o{ MedicalRecord : "has"
+Patient ||--o{ TelemedicineSession : "participates"
+
+Professional ||--o{ Appointment : "conducts"
+Professional ||--o{ MedicalRecord : "creates"
+Professional ||--o{ TelemedicineSession : "conducts"
+
+Appointment ||--o{ MedicalRecord : "generates"
+Appointment ||--o{ TelemedicineSession : "can_generate"
+
+HospitalUnit ||--o{ Bed : "contains"
+HospitalUnit ||--o{ Professional : "employs"
+
+' Herança
+BaseModel <|-- User
+BaseModel <|-- Patient
+BaseModel <|-- Professional
+BaseModel <|-- Appointment
+BaseModel <|-- MedicalRecord
+BaseModel <|-- TelemedicineSession
+BaseModel <|-- HospitalUnit
+BaseModel <|-- Bed
+BaseModel <|-- AuditLog
+BaseModel <|-- Notification
+
+' Enums para status
+enum AppointmentStatus {
+    scheduled
+    confirmed
+    completed
+    cancelled
+}
+
+enum TelemedicineStatus {
+    scheduled
+    active
+    completed
+    cancelled
+}
+
+enum BedStatus {
+    available
+    occupied
+    maintenance
+}
+
+enum UserRole {
+    admin
+    doctor
+    nurse
+    patient
+}
+
+' Relacionamentos com enums
+Appointment --> AppointmentStatus : "status"
+TelemedicineSession --> TelemedicineStatus : "status"
+Bed --> BedStatus : "status"
+User --> UserRole : "role"
+
+' Notas explicativas
+note right of User
+    Classe central do sistema
+    Gerencia autenticação e perfis
+    Suporta múltiplos roles
+end note
+
+note right of Patient
+    Armazena dados médicos
+    Histórico completo de saúde
+    Informações de emergência
+end note
+
+note right of Professional
+    Dados profissionais de saúde
+    Especialidades e departamentos
+    Agenda e disponibilidade
+end note
+
+note right of Appointment
+    Sistema de agendamento
+    Controle de status
+    Integração com telemedicina
+end note
+
+@enduml 

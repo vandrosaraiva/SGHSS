@@ -1,0 +1,37 @@
+@startuml SGHSS_Casos_Uso_Simples
+!theme plain
+skinparam actorStyle awesome
+
+title SGHSS - Casos de Uso Principais
+
+' Atores principais
+actor "Administrador" as Admin
+actor "Médico" as Doctor
+actor "Paciente" as Patient
+
+' Casos de uso essenciais
+usecase "Fazer Login" as UC1
+usecase "Cadastrar Paciente" as UC2
+usecase "Cadastrar Profissional" as UC3
+usecase "Agendar Consulta" as UC4
+usecase "Gerenciar Prontuário" as UC5
+usecase "Telemedicina" as UC6
+usecase "Relatórios" as UC7
+
+' Relacionamentos
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC7
+
+Doctor --> UC1
+Doctor --> UC2
+Doctor --> UC4
+Doctor --> UC5
+Doctor --> UC6
+
+Patient --> UC1
+Patient --> UC4
+Patient --> UC6
+
+@enduml 

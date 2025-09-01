@@ -1,0 +1,62 @@
+@startuml SGHSS_Classes_Simples
+!theme plain
+
+title SGHSS - Classes Principais
+
+' Classes principais
+class User {
+    + username: String
+    + email: String
+    + role: String
+    + is_active: Boolean
+    --
+    + login()
+    + logout()
+}
+
+class Patient {
+    + full_name: String
+    + cpf: String
+    + phone: String
+    + address: String
+    --
+    + create()
+    + update()
+    + delete()
+}
+
+class Professional {
+    + full_name: String
+    + specialty: String
+    + department: String
+    --
+    + create()
+    + update()
+    + delete()
+}
+
+class Appointment {
+    + appointment_date: DateTime
+    + status: String
+    --
+    + schedule()
+    + cancel()
+    + confirm()
+}
+
+class MedicalRecord {
+    + diagnosis: String
+    + treatment: String
+    --
+    + create()
+    + update()
+}
+
+' Relacionamentos principais
+User ||--o{ Patient : "has"
+User ||--o{ Professional : "has"
+Patient ||--o{ Appointment : "schedules"
+Professional ||--o{ Appointment : "conducts"
+Appointment ||--o{ MedicalRecord : "generates"
+
+@enduml 
